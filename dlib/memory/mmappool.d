@@ -224,7 +224,8 @@ class MmapPool : Allocator
             {
                 block.region.next.prev = block.region.prev;
             }
-            version (Posix)
+            version (WebAssembly) assert(0); // (no mmap)
+            else version (Posix)
             {
                 return munmap(cast(void*) block.region, block.region.size) == 0;
             }
@@ -368,7 +369,8 @@ class MmapPool : Allocator
     {
         immutable regionSize = calculateRegionSize(size);
 
-        version (Posix)
+        version (WebAssembly) void* p = null; // (no mmap)
+        else version (Posix)
         {
             void* p = mmap(null,
                            regionSize,

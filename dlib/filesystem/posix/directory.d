@@ -77,7 +77,8 @@ version(Posix)
 
                 for (;;)
                 {
-                    readdir_r(dir, &entry_buf, &entry);
+                    version(WebAssembly) entry = readdir(dir);
+                    else readdir_r(dir, &entry_buf, &entry);
 
                     if (entry == null)
                         return false;

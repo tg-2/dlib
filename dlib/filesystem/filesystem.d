@@ -190,6 +190,9 @@ interface FileSystem: ReadOnlyFileSystem
 */
 InputRange!DirEntry findFiles(ReadOnlyFileSystem rofs, string baseDir, bool recursive)
 {
+    version(WebAssembly) assert(0, "no fibers");
+    else
+    {
     // Do some magic so that we don't have to keep our own stack
 
     import core.thread;
@@ -232,6 +235,7 @@ InputRange!DirEntry findFiles(ReadOnlyFileSystem rofs, string baseDir, bool recu
         de = entry;
         return true;
     });
+    }
 }
 
 private int findFiles(ReadOnlyFileSystem rofs, string baseDir, bool recursive, int delegate(ref DirEntry entry) dg)

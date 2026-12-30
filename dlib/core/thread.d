@@ -199,6 +199,8 @@ class Thread
 
         version(Android){
 	        assert(0);
+        }else version(WebAssembly){
+            assert(0);
         }else version(Posix){
             pthread_cancel(posixThread);
             running = false;
